@@ -11,8 +11,10 @@ import axios from 'axios';
  * - Interceptor untuk handle error 401 (unauthenticated) dan 419 (CSRF mismatch)
  */
 
+const apiBaseUrl = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: apiBaseUrl ? `${apiBaseUrl}/api` : '/api',
   withCredentials: true,
   withXSRFToken: true,
   headers: {
@@ -26,7 +28,7 @@ const api = axios.create({
  * Harus dipanggil sebelum request POST/PUT/DELETE pertama kali.
  */
 export const getCsrfCookie = async () => {
-  await axios.get('/sanctum/csrf-cookie', {
+  await axios.get(apiBaseUrl ? `${apiBaseUrl}/sanctum/csrf-cookie` : '/sanctum/csrf-cookie', {
     withCredentials: true,
   });
 };
